@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuctionLive Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-info shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-hammer me-2"></i>AuctionLive</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active bg-white text-primary rounded px-3" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="#live-auctions">Live Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="#trending-auctions">Trending Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="#recent-winners">Recent Winners</a></li>
+                </ul>
+                <div class="dropdown ms-auto">
+                    <button class="btn btn-light dropdown-toggle rounded-pill shadow-sm fw-bold border-0" type="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle me-1"></i> My Account
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="userMenu">
+                        <li><h6 class="dropdown-header text-uppercase small">Activity</h6></li>
+                        <li><a class="dropdown-item" href="#live-auctions"><i class="bi bi-lightning me-2"></i>Active Bids</a></li>
+                        <li><a class="dropdown-item" href="#recent-winners"><i class="bi bi-trophy me-2"></i>My Wins</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        <div class="alert alert-warning alert-dismissible fade show py-2" role="alert">
+            <span><strong>Auction ending soon!</strong> "Rolex Submariner 1972" closes in 00:07:43</span>
+            <button type="button" class="btn-close p-2" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div id="heroCarousel" class="carousel slide shadow-sm rounded-4 overflow-hidden mb-4" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="2000">
+                    <img src="https://www.shutterstock.com/image-illustration/auction-text-written-over-blue-260nw-2603020453.jpg" class="d-block w-100" style="height:300px; object-fit:cover;" alt="Auction 1">
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="https://t3.ftcdn.net/jpg/00/90/58/90/360_F_90589053_h5MUOLzo1Oac24IeYibquYUUaneLkt7H.jpg" class="d-block w-100" style="height:300px; object-fit:cover;" alt="Auction 2">
+                </div>
+                <div class="carousel-item" data-bs-interval="2000">
+                    <img src="https://www.shutterstock.com/image-vector/discover-rare-collectibles-through-antique-260nw-2754027623.jpg" class="d-block w-100" style="height:300px; object-fit:cover;" alt="Auction 3">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+
+        <div class="row text-center mb-4 g-3">
+            <div class="col-md-3"><div class="card p-3 border-0 shadow-sm h-100"><i class="bi bi-broadcast text-danger h4"></i><h4 class="mb-0 mt-2">142</h4><small class="text-muted">Live Auctions</small></div></div>
+            <div class="col-md-3"><div class="card p-3 border-0 shadow-sm h-100"><i class="bi bi-people text-primary h4"></i><h4 class="mb-0 mt-2">8,431</h4><small class="text-muted">Active Bidders</small></div></div>
+            <div class="col-md-3"><div class="card p-3 border-0 shadow-sm h-100"><i class="bi bi-currency-dollar text-success h4"></i><h4 class="mb-0 mt-2">$24.7M</h4><small class="text-muted">Total Bid Volume</small></div></div>
+            <div class="col-md-3"><div class="card p-3 border-0 shadow-sm h-100"><i class="bi bi-trophy text-warning h4"></i><h4 class="mb-0 mt-2">312</h4><small class="text-muted">Auctions Won Today</small></div></div>
+        </div>
+
+        <div id="live-auctions" class="pt-4 mb-3">
+            <h3 class="fw-bold"><i class="bi bi-lightning-fill text-warning me-2"></i>Live Auctions</h3>
+            <hr>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-4 g-4 mb-5">
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Rolex Submariner 1972</h6>
+                        <div class="text-primary fw-bold">$42,500</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=400" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Porsche 911 Carrera</h6>
+                        <div class="text-success fw-bold">$1,240,000</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Vintage Watch</h6>
+                        <div class="text-primary fw-bold">$4,200,000</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://cdn.pixabay.com/photo/2020/10/21/18/07/laptop-5673901_960_720.jpg" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Laptop</h6>
+                        <div class="text-primary fw-bold">$520,000</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1491472253230-a044054ca35f?w=400" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Tech Laptop Pro</h6>
+                        <div class="text-primary fw-bold">$2,400</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://www.ktmindia.com/-/media/images/ktm/ktm-bikes/collections/200-duke-orange.webp?h=499&iar=0&w=501&hash=541D148F87EE60B0191B1A977BDEA4DB" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">KTM Duke 200</h6>
+                        <div class="text-primary fw-bold">$3,500</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://www.titan.co.in/on/demandware.static/-/Sites-titan-master-catalog/default/dw051612ee/images/Titan/Catalog/1825KM03_1.jpg" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Titan Luxury Watch</h6>
+                        <div class="text-primary fw-bold">$899</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100 border shadow-sm">
+                    <img src="https://mynexttablet.com/wp-content/uploads/2022/11/apple-ipad-10-test.jpg" class="card-img-top" style="height:150px; object-fit:cover;">
+                    <div class="card-body p-2 text-center">
+                        <h6 class="fw-bold mt-1">Apple iPad</h6>
+                        <div class="text-primary fw-bold">$1,200</div>
+                        <button class="btn btn-primary btn-sm w-100 mt-2" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+        <div id="trending-auctions" class="mb-5 pt-5">
+            <h4 class="fw-bold mb-3"><i class="bi bi-fire text-danger"></i> Trending Auctions</h4>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <img src="https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/11544556/2025/6/30/4fbfb239-80af-49c1-8c5d-c85402a761e41751281849111-Homesake-Gold-Toned-Crystal-Hanging-Ball-Showpiece-843175128-1.jpg" class="card-img-top" style="height:150px; object-fit:cover;">
+                        <div class="card-body text-center">
+                            <span class="badge bg-danger mb-2">Vintage</span>
+                            <h6 class="fw-bold">Showpiece</h6>
+                            <div class="text-primary fw-bold">$42,500</div>
+                            <small class="text-muted">120 bids</small>
+                            <button class="btn btn-primary btn-sm w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <img src="https://imgd.aeplcdn.com/664x374/cw/ec/39232/Porsche-992-911-Right-Front-Three-Quarter-154381.jpg?wm=0&q=80" class="card-img-top" style="height:150px; object-fit:cover;">
+                        <div class="card-body text-center">
+                            <span class="badge bg-warning text-dark mb-2">Trending</span>
+                            <h6 class="fw-bold">Porsche 911</h6>
+                            <div class="text-success fw-bold">$1,400,000</div>
+                            <small class="text-muted">220 bids</small>
+                            <button class="btn btn-primary btn-sm w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <img src="https://b2c-contenthub.com/wp-content/uploads/2025/02/Xiaomi-15-Ultra_review_02.jpg?quality=50&strip=all" class="card-img-top" style="height:150px; object-fit:cover;">
+                        <div class="card-body text-center">
+                            <span class="badge bg-info mb-2">Popular</span>
+                            <h6 class="fw-bold">Phone</h6>
+                            <div class="text-primary fw-bold">$499</div>
+                            <small class="text-muted">95 bids</small>
+                            <button class="btn btn-primary btn-sm w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <img src="https://bixiride.com/images/royal-enfield-hunter-bike-madurai/royal-enfield-hunter-bike-price.webp" class="card-img-top" style="height:150px; object-fit:cover;">
+                        <div class="card-body text-center">
+                            <span class="badge bg-secondary mb-2">New</span>
+                            <h6 class="fw-bold">Bike</h6>
+                            <div class="text-primary fw-bold">$520,00</div>
+                            <small class="text-muted">80 bids</small>
+                            <button class="btn btn-primary btn-sm w-100 mt-3" data-bs-toggle="modal" data-bs-target="#bidModal">Place Bid</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center pagination-sm">
+                    <li class="page-item disabled"><a class="page-link">Prev</a></li>
+                    <li class="page-item active"><a class="page-link">1</a></li>
+                    <li class="page-item"><a class="page-link">2</a></li>
+                    <li class="page-item"><a class="page-link">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div id="recent-winners" class="mb-5">
+            <h4 class="fw-bold mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>Recent Winners</h4>
+            <hr>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Winner</th>
+                            <th>Item</th>
+                            <th>Final Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>John D.</td><td>Rolex Submariner 1972</td><td class="text-success fw-bold">$42,500</td><td><span class="badge bg-success">Paid</span></td></tr>
+                        <tr><td>2</td><td>Sara M.</td><td>Porsche 911 Carrera</td><td class="text-success fw-bold">$1,240,000</td><td><span class="badge bg-warning text-dark">Pending</span></td></tr>
+                        <tr><td>3</td><td>Ali K.</td><td>Vintage Stradivarius</td><td class="text-success fw-bold">$4,200,000</td><td><span class="badge bg-success">Paid</span></td></tr>
+                        <tr><td>4</td><td>Priya S.</td><td>Ming Dynasty Vase</td><td class="text-success fw-bold">$520,000</td><td><span class="badge bg-danger">Unpaid</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="bidModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header text-white" style="background:linear-gradient(90deg,#0d6efd,#0d2c6b)">
+                    <h5 class="modal-title"><i class="bi bi-hammer me-2"></i>Place Your Bid</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="bg-light rounded p-3 mb-3">
+                        <small class="text-muted">Current Highest Bid</small>
+                        <h3 class="text-primary">$42,500</h3>
+                    </div>
+                    <label class="fw-bold mb-2">Your Bid Amount</label>
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control" placeholder="43000">
+                    </div>
+                    <div class="alert alert-warning mt-3 py-2 small">Bids are legally binding.</div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success fw-bold" onclick="showSuccess()">Confirm Bid</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-4 border-0 shadow text-center p-4">
+                <i class="bi bi-check-circle-fill text-success mb-3" style="font-size: 3rem;"></i>
+                <h5 class="fw-bold">Success!</h5>
+                <p class="text-muted mb-4">Your bid is confirmed.</p>
+                <button type="button" class="btn btn-primary w-100 rounded-pill" data-bs-dismiss="modal">Great!</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showSuccess() {
+            const bidModalEl = document.getElementById('bidModal');
+            const bidModal = bootstrap.Modal.getInstance(bidModalEl);
+            if (bidModal) bidModal.hide();
+            
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+        }
+    </script>
+</body>
+</html>
